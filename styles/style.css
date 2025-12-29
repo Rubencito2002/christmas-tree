@@ -1,0 +1,163 @@
+/* =========================
+   RESET
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* =========================
+   BODY
+========================= */
+body {
+  background: #3a3a3a;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+  font-family: sans-serif;
+}
+
+/* =========================
+   STAR
+========================= */
+.star {
+  position: absolute;
+  top: 12vh;
+  left: 50%;
+  transform: translateX(-50%);
+  color: gold;
+  font-size: 2.8rem;
+  animation: starBlink 1.6s ease-in-out infinite alternate;
+}
+
+/* =========================
+   TREE CONTAINER
+========================= */
+.tree {
+  position: absolute;
+  top: 20vh;
+  left: 50%;
+  transform: translateX(-50%);
+  list-style: none;
+}
+
+/* =========================
+   TREE STRANDS
+========================= */
+.tree li {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 42vh;
+  background: linear-gradient(
+    rgba(46, 204, 113, 0),
+    rgba(46, 204, 113, 0.45)
+  );
+  transform-origin: top;
+
+  /* 🔥 CLAVE */
+  color: red;
+  animation:
+    swing 2.8s ease-in-out infinite alternate,
+    colorChange 4s linear infinite;
+}
+
+/* =========================
+   LIGHTS (MULTIPLE)
+========================= */
+.tree li::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+
+  /* 🔥 CLAVE */
+  background: currentColor;
+
+  animation: blink 1.4s ease-in-out infinite alternate;
+
+  box-shadow:
+    0 -40px currentColor,
+    0 -80px currentColor,
+    0 -120px currentColor,
+    0 -160px currentColor,
+    0 -200px currentColor,
+    0 -240px currentColor;
+}
+
+/* =========================
+   TREE SHAPE (AMPLIO)
+========================= */
+.tree li:nth-child(1)  { --angle: -50deg; animation-duration: 3s; }
+.tree li:nth-child(2)  { --angle: -44deg; animation-duration: 2.8s; }
+.tree li:nth-child(3)  { --angle: -38deg; animation-duration: 3.1s; }
+.tree li:nth-child(4)  { --angle: -32deg; animation-duration: 2.9s; }
+.tree li:nth-child(5)  { --angle: -26deg; animation-duration: 3.2s; }
+.tree li:nth-child(6)  { --angle: -20deg; animation-duration: 2.7s; }
+.tree li:nth-child(7)  { --angle: -14deg; animation-duration: 3s; }
+.tree li:nth-child(8)  { --angle: -8deg;  animation-duration: 2.8s; }
+.tree li:nth-child(9)  { --angle: 8deg;   animation-duration: 3.1s; }
+.tree li:nth-child(10) { --angle: 14deg;  animation-duration: 2.9s; }
+.tree li:nth-child(11) { --angle: 20deg;  animation-duration: 3.2s; }
+.tree li:nth-child(12) { --angle: 26deg;  animation-duration: 2.7s; }
+.tree li:nth-child(13) { --angle: 32deg;  animation-duration: 3s; }
+.tree li:nth-child(14) { --angle: 38deg;  animation-duration: 2.8s; }
+.tree li:nth-child(15) { --angle: 44deg;  animation-duration: 3.1s; }
+.tree li:nth-child(16) { --angle: 50deg;  animation-duration: 2.9s; }
+
+/* =========================
+   ANIMATIONS
+========================= */
+@keyframes swing {
+  from {
+    transform: rotate(var(--angle));
+  }
+  to {
+    transform: rotate(calc(var(--angle) + 12deg));
+  }
+}
+
+@keyframes blink {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+    box-shadow:
+      0 -40px currentColor,
+      0 -80px currentColor,
+      0 -120px currentColor,
+      0 -160px currentColor,
+      0 -200px currentColor,
+      0 -240px currentColor,
+      0 0 10px currentColor;
+  }
+}
+
+@keyframes starBlink {
+  from {
+    opacity: 0.6;
+    text-shadow: 0 0 5px gold;
+    transform: translateX(-50%) scale(1);
+  }
+  to {
+    opacity: 1;
+    text-shadow: 0 0 16px gold;
+    transform: translateX(-50%) scale(1.15);
+  }
+}
+
+/* 🔥 CORREGIDA */
+@keyframes colorChange {
+  0%   { color: #e74c3c; }
+  25%  { color: #f1c40f; }
+  50%  { color: #2ecc71; }
+  75%  { color: #3498db; }
+  100% { color: #e74c3c; }
+}
